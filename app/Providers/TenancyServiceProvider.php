@@ -124,22 +124,9 @@ class TenancyServiceProvider extends ServiceProvider
 
 
             if (file_exists(base_path('routes/tenant.php'))) {
-                // if(\in_array(request()->getHost(), $this->centeralDomains())){
-                //     Route::namespace(static::$controllerNamespace)
-                //     ->group(base_path('routes/web.php'));
-                // }else{
-                //     Route::namespace(static::$controllerNamespace)
-                //     ->group(base_path('routes/tenant.php'));
-                // }
 
                     Route::namespace(static::$controllerNamespace)
                     ->group(base_path('routes/tenant.php'));
-
-                // if (Route::hasMiddlewareGroup('web')) {
-                //     $this->mapWebRoutes();
-                // }else if (Route::hasMiddlewareGroup('api')) {
-                //     $this->mapApiRoutes();
-                // }
             }
         });
     }
@@ -162,25 +149,4 @@ class TenancyServiceProvider extends ServiceProvider
         }
     }
 
-    protected function mapWebRoutes()
-    {
-        foreach($this->centeralDomains() as $domain){
-            Route::namespace(static::$controllerNamespace)
-                ->domain($domain)
-                    ->group(base_path('routes/tenant.php'));
-        }
-    }
-    protected function mapApiRoutes()
-    {
-        foreach($this->centeralDomains() as $domain){
-            Route::namespace(static::$controllerNamespace)
-                ->domain(config('tenancy')['central_domains'][0])
-                    ->group(base_path('routes/tenant.php'));
-        }
-    }
-    protected function centeralDomains()
-    {
-
-        return config('tenancy.central_domains');
-    }
 }

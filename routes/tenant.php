@@ -25,6 +25,7 @@ use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 | Feel free to customize them however you want. Good luck!
 |
 */
+logger('TENANT LOADED');
 
 Route::middleware([
     'web',
