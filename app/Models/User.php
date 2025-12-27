@@ -45,4 +45,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // protected static function booted()
+    // {
+    //     static::creating(function($user){
+    //         $user->password = bcrypt($user->password); // hash password in action  createing new user
+    //     });
+    //     return parent::booted();
+    // }
 }
