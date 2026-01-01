@@ -1,0 +1,38 @@
+name: Deploy Laravel to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            cd /home/app.osws.dpdns.org/tenancy_project
+            git pull origin main
+            composer install --no-dev --optimize-autoloader
+            cp .env.example .env
+            echo "APP_KEY=${{ secrets.APP_KEY }}" >> .env
+            npm install
+            npm run build
+            php artisan migrate --force
+            php artisan cache:clear
+            php artisan config:clear
+            php artisan view:clear
+            chmod -R 775 storage bootstrap/cache
+            sudo systemctl restart php-fpm
+            sudo systemctl restart nginx

@@ -7,17 +7,29 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Multi-Tenancy SaaS Application
+
+This is a **Laravel 12 Multi-Tenancy** project that supports multiple tenants with isolated databases and domains. Perfect for building SaaS applications where each tenant has their own isolated data and domain.
+
+### Features
+
+-   ✅ Multi-tenant architecture with database isolation
+-   ✅ Dynamic tenant/subdomain routing
+-   ✅ Cloudflare DNS integration support
+-   ✅ User authentication and authorization
+-   ✅ Laravel 12 with latest features
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+-   [Simple, fast routing engine](https://laravel.com/docs/routing).
+-   [Powerful dependency injection container](https://laravel.com/docs/container).
+-   Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+-   Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+-   Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+-   [Robust background job processing](https://laravel.com/docs/queues).
+-   [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
@@ -33,14 +45,14 @@ We would like to extend our thanks to the following sponsors for funding Laravel
 
 ### Premium Partners
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+-   **[Vehikl](https://vehikl.com)**
+-   **[Tighten Co.](https://tighten.co)**
+-   **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+-   **[64 Robots](https://64robots.com)**
+-   **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+-   **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+-   **[Redberry](https://redberry.international/laravel-development)**
+-   **[Active Logic](https://activelogic.com)**
 
 ## Contributing
 
@@ -49,6 +61,44 @@ Thank you for considering contributing to the Laravel framework! The contributio
 ## Code of Conduct
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Cloudflare DNS Setup
+
+To connect this project with Cloudflare DNS for multi-tenant support:
+
+### Steps to Connect Cloudflare
+
+1. **Create Cloudflare Account**
+
+    - Go to [Cloudflare.com](https://www.cloudflare.com)
+    - Sign up or login to your account
+    - Add your domain to Cloudflare
+
+2. **Update Your Nameservers**
+
+    - Copy the Cloudflare nameservers from your dashboard
+    - Update your domain registrar to use Cloudflare nameservers
+
+3. **Create DNS Records for Tenants**
+
+    - Go to DNS section in Cloudflare dashboard
+    - Add A records for each tenant domain:
+        ```
+        Subdomain: tenant1.yourdomain.com → Your Server IP
+        Subdomain: tenant2.yourdomain.com → Your Server IP
+        Wildcard: *.yourdomain.com → Your Server IP
+        ```
+
+4. **Configure Your Application**
+    - Update your `.env` file with tenant domain information
+    - Ensure your server can handle multiple domains
+
+### Example Environment Variables
+
+```bash
+TENANCY_DOMAIN=yourdomain.com
+APP_URL=https://yourdomain.com
+```
 
 ## Security Vulnerabilities
 
