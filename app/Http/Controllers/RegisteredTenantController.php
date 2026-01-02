@@ -2,53 +2,42 @@
 
 namespace App\Http\Controllers;
 
+use App\Application\DTOs\RegisterTenantInputDTO;
+use App\Application\UseCases\Tenant\RegisterTenantUseCase;
 use App\Http\Requests\RegisteredTenantRequest;
-use App\Models\Tenant;
 use Illuminate\Http\Request;
 
 class RegisteredTenantController extends Controller
 {
+    public function __construct(
+        private RegisterTenantUseCase $register_tenant_use_case
+    )
+    {
+    }
+
     public function create()
     {
         return view('auth.register');
     }
     public function store(RegisteredTenantRequest $request)
     {
-        // create core | reposiroy and | service |
-        $tenant = Tenant::create($request->validated()); //Test
-        $tenant->createDomain(['domain'=>$request->domain]);
-
-        // Create subdomain in Cloudflare
-        $this->createCloudflareSubdomain($request->domain);
-
-        return redirect(tenant_route($tenant->domains->first()->domain,'tenant.login'));
-    }
-
-    private function createCloudflareSubdomain($domain)
-    { // Move To Service
-        $zoneId = config('services.cloudflare.zone_id');
-        $apiToken = config('services.cloudflare.api_token');
-        // dd($zoneId, $apiToken,config('app.url'));
-        $client = new \GuzzleHttp\Client();
-
         try {
-            $response = $client->post("https://api.cloudflare.com/client/v4/zones/{$zoneId}/dns_records", [
-                'headers' => [
-                    'Authorization' => "Bearer {$apiToken}",
-                    'Content-Type' => 'application/json',
-                ],
-                'json' => [
-                    'type' => 'CNAME',
-                    'name' => $domain,
-                    'content' => config('tenancy.central_domains')[0],
-                    'ttl' => 3600,
-                ],
-            ]);
+            // Create DTO from request
+            $inputDto = RegisterTenantInputDTO::fromRequest($request->validated());
 
-            return json_decode($response->getBody(), true);
-        } catch (\Exception $e) {
-            \Log::error('Cloudflare subdomain creation failed: ' . $e->getMessage());
-            throw $e;
+            // Execute use case
+            $outputDTO = $this->register_tenant_use_case->execute($inputDto);
+
+            // Get the tenant and redirect
+            $tenant = \App\Models\Tenant::find($outputDTO->tenantId);
+
+            return redirect(tenant_route($tenant->domains->first()->domain,'tenant.login'));
+        } catch  (\Exception $e) {
+            return back()
+                ->withErrors(['error' => 'Failed to register tenant: ' . $e->getMessage()])
+                ->withInput();
         }
     }
+
+
 }
