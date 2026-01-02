@@ -2,13 +2,16 @@
 
 namespace App\Domain\User;
 
+use App\Domain\ValueObjects\Email;
+use App\Domain\ValueObjects\Password;
+
 class UserEntity
 {
-    public function __construct(private ?string $id, private string $name, private string $email, private string $password, private ?string $tenantId=null)
+    public function __construct(private ?string $id, private string $name, private Email $email, private Password $password, private ?string $tenantId=null)
     {
     }
 
-    public static function create(string $name, string $email, string $password, ?string $tenantId = null): self
+    public static function create(string $name, Email $email, Password $password, ?string $tenantId = null): self
     {
         return new self(null, $name, $email, $password, $tenantId);
     }
@@ -23,12 +26,12 @@ class UserEntity
         return $this->name;
     }
 
-    public function email(): string
+    public function email(): Email
     {
         return $this->email;
     }
 
-    public function password(): string
+    public function password(): Password
     {
         return $this->password;
     }
