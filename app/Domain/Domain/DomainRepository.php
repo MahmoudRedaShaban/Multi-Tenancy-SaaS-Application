@@ -10,7 +10,7 @@ interface DomainRepository
     public function findByTenantId(string $tenantId): array;
     public function all(): array;
 
-    public function delete(DomainEntity $domain): void;
+    public function delete(string $id): void;
 
 
 }
