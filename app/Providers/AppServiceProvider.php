@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use App\Application\Services\CloudflareDNSService;
 use App\Application\Services\TenantRegisterationService;
-use App\Application\UseCases\Tenant\CreateTenantAdminUses;
+use App\Application\UseCases\Tenant\CreateTenantAdminUseCase;
 use App\Application\UseCases\Tenant\RegisterTenantUseCase;
 use App\Domain\Domain\DomainRepository;
 use App\Domain\Tenant\TenantRepository;
@@ -31,7 +31,7 @@ class AppServiceProvider extends ServiceProvider
             return new CloudflareDNSService();
         });
 
-        $this->app->bind(TenantRegisterationService::calss , function($app){
+        $this->app->bind(TenantRegisterationService::class , function($app){
 
             return new TenantRegisterationService(
                 $app->make(TenantRepository::class),
@@ -48,12 +48,12 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-        $this->app->bind(CreateTenantAdminUses::class, function($app){
-            return new CreateTenantAdminUses($app->make(UserRepository::class));
+        $this->app->bind(CreateTenantAdminUseCase::class, function($app){
+            return new CreateTenantAdminUseCase($app->make(UserRepository::class));
         });
 
 
-}
+    }
 
     /**
      * Bootstrap any application services.

@@ -9,13 +9,13 @@ use App\Domain\User\UserRepository;
 use App\Domain\ValueObjects\Email;
 use App\Domain\ValueObjects\Password;
 
-class CreateTenantAdminUses
+class CreateTenantAdminUseCase
 {
     public function __construct(private UserRepository $user_repository)
     {
     }
 
-    public function execut(CreateTenantAdminInputDTO $input): CreateTenantAdminOutputDTO
+    public function execute(CreateTenantAdminInputDTO $input): CreateTenantAdminOutputDTO
     {
         // Validate input
         $email  = new Email($input->email);
